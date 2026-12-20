@@ -1,0 +1,28 @@
+[package]
+name = "pyro_hearth"
+version = "1.0.0"
+edition = "2024"
+description = "PyroHearth — Ứng dụng lò sưởi PC viết bằng Rust native (CPU AVX2/FMA3 + GPU wgpu Compute/Graphics + VRAM)"
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow"] }
+egui = "0.38"
+wgpu = "30.0"
+pollster = "1.0"
+libloading = "0.8"
+bytemuck = { version = "1.25", features = ["derive"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_System_Threading",
+    "Win32_System_SystemInformation",
+    "Win32_System_Registry",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

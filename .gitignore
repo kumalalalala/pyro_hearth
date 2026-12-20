@@ -1,0 +1,9 @@
+/target/
+/dist_pkg/
+*.exe
+*.dll
+*.pdb
+*.zip
+*.log
+.DS_Store
+Thumbs.db
